@@ -60,10 +60,19 @@ jobs:
           name: anyway-${{ env.ANYWAY_VERSION }}
           path: anyway-*.apk
 
+      - name: Release notes from CHANGELOG.md
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          V="$ANYWAY_VERSION"
+          touch CHANGELOG.md
+          awk -v v="$V" '/^## /{f = index($0, "## [" v "]") == 1 || index($0, "## v" v ":") == 1 || $0 == "## v" v; next} f' CHANGELOG.md > notes.md
+          cat notes.md
+
       - name: Publish release
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
+          body_path: notes.md
           generate_release_notes: true
           files: |
             anyway-*.apk
