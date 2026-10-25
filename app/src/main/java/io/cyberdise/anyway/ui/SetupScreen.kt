@@ -167,6 +167,11 @@ fun SetupScreen(state: AppState, isFirstRun: Boolean, onDone: () -> Unit) {
                 context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
             if (needsPermission) askNotifications.launch(Manifest.permission.POST_NOTIFICATIONS) else finish()
         }
+
+        if (!isFirstRun) {
+            Spacer(Modifier.height(40.dp))
+            CommunityLinks()
+        }
     }
 
     if (picking) {
